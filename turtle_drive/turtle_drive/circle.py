@@ -7,11 +7,12 @@ class Circle(Node):
     def __init__(self):
         super().__init__('circle')           
         self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
-        self.timer = self.create_timer(0.5, self.tick)   
+        self.timer = self.create_timer(0.5, self.tick) 
+        self.declare_parameter('speed', 1.0)  
 
     def tick(self):
         msg = Twist()                         
-        msg.linear.x = 1.0                   
+        msg.linear.x = self.get_parameter('speed').value
         msg.angular.z = 1.0                   
         self.pub.publish(msg)                 
 
